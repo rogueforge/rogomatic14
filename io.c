@@ -145,6 +145,16 @@ int   onat;                             /* 0 ==> Wait for waitstr
         { sendnow (onat == 2 ? " l;" : " l");
           usesynch = 0;
         }
+        /*
+         * Nor is it one when Rogue wants the letter of an item, for a
+         * command we did not mean to give: it asks again after every
+         * wrong letter.  An escape gets us out of that.
+         */
+        else if (stlmatch (screen[0], "Please specify a letter") &&
+                 !replaying)
+        { sendnow (onat == 2 ? " %c;" : " %c", ESC);
+          usesynch = 0;
+        }
         else if (onat == 2) sendnow (" ;");
         else                sendnow (" ");
 
