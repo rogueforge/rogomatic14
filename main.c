@@ -462,7 +462,18 @@ char *argv[];
   if (!replaying)
     while ((int) (ch = GETROGUECHAR) != CL_TOK && (int) ch != EOF);
 
-  clearscreen ();
+  /*
+   * The redraw paints the message line as it stood, and since the
+   * version command that is the "Illegal command" we are about to
+   * wait for.  Read as far as that old one first, or we are an answer
+   * behind from here on, until the "/A" below is typed into a
+   * --More-- of the inventory and lost.
+   */
+
+  if (!replaying && stlmatch (screen[0], "Illegal command"))
+  { clearscreen (); getrogue (ill, 2); }
+  else
+    clearscreen ();
 
   /* 
    * Note: If we are replaying, the logfile is now in synch
