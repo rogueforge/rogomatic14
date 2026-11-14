@@ -156,6 +156,13 @@ int   onat;                             /* 0 ==> Wait for waitstr
         { terpmes (); terped = 1; }
         newmsg = 0; pend = 0;
 
+        /*
+         * The ';' we sent with the space gets an 'Illegal command' of
+         * its own.  If the one that ends the reply had come already,
+         * and this message after it, that is the one to wait for now.
+         */
+        if (onat == 2) { s = waitstr; illcmd = 0; }
+
         m = "More--";
         continue;			/* Keep terped for next token */
         /* This code gets rid of the "Studded leather arm" bug */
