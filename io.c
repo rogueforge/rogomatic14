@@ -77,6 +77,7 @@ int   onat;                             /* 0 ==> Wait for waitstr
   register int i, j;
   char  *s, *m, *q, *d, *call;
   int *doors, ch, getroguetoken();
+  char commandarg ();
   static moved = 0;
   static int lastrow = -1;		/* Row of the last cursor motion */
   int terped = 0;			/* Message already interpreted */
@@ -368,7 +369,10 @@ int   onat;                             /* 0 ==> Wait for waitstr
 
   /* Avoid endless moves when in corridor area and blinded. */
   /* If the move did not succeed, assume that we can't go there. */
-  if (blinded && !confused && !moved && !didfight && movedir != NOTAMOVE)
+  /* Groping steps out and back again in one command: that ends  */
+  /* where it began, and the square it stepped onto is no wall.  */
+  if (blinded && !confused && !moved && !didfight && movedir != NOTAMOVE &&
+      commandarg (lastcmd, 1) == '\0')
   {
     r = atdrow(movedir);
     c = atdcol(movedir);
