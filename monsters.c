@@ -104,6 +104,7 @@ sleepmonster ()
              monname (mlist[m].chr), mlist[m].mrow, mlist[m].mcol);
       
       mlist[m].q = ASLEEP;
+      setrc (SLEEPER, mlist[m].mrow, mlist[m].mcol);
     }
   }
 }
