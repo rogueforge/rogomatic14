@@ -142,7 +142,7 @@ int   strategize ()
    * such a monster and kill it to see whether (s)he was on the stairs).
    */
   
-  if (attempt > 4 && makemove (ATTACKSLEEP, genericinit, sleepvalue, REUSE))
+  if (attempt > 2 && makemove (ATTACKSLEEP, genericinit, sleepvalue, REUSE))
   { display ("No stairs, attacking sleeping monster...");
     return (1);
   }
