@@ -887,9 +887,14 @@ int adj;		/* How many attackers are there? */
    * We can live for a while, try to get to a position where we can run
    * away if we really get into trouble.  Dont run away from dragons,
    * they'll just flame you!!!
+   *
+   * Not from a monster that is asleep: it is we who go to it.  The
+   * place to run from can be the stairs, and setting out for the
+   * monster again takes us off them, back and forth for ever.
    */
 
   if (!confused && !beingheld && ! streq (monster, "dragon") &&
+      (m == NONE || mlist[m].q != ASLEEP) &&
       (mdir < 0 || turns < 5) &&
       (((adj > 1 || live_for (1)) && die_in (4) && !canrun ())) && !fainting() &&
       unpin ())
