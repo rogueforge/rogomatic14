@@ -268,12 +268,15 @@ dumpmonstertable ()
 
 analyzeltm ()
 { register int m, i;
-  double avg_dam = 0.6*Level+3, max_dam = 7.0+Level, avg_arr = 4.0;
+  double avg_dam, max_dam, avg_arr;
   double phit, mean_dam, stdev_dam, three_dev;
 
   /* Loop through each monster in this game (not whole ltm file) */
   for (i=0; i<26; i++)
   { m = monindex[i+1];
+
+    /* What we take a monster for until we have fought it enough */
+    avg_dam = 0.6*Level+3; max_dam = 7.0+Level; avg_arr = 4.0;
 
     /* Calculate expected and maximum damage done by monster */
     if (monhist[m].damage.count > 3)
