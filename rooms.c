@@ -615,6 +615,14 @@ register int row, col;
       break;
 
     case ' ':
+      /*
+       * A monster has gone from a square we never saw without it, and
+       * we have yet to see what it stood on.  Mark it as we mark a
+       * sleeper, to go and look if the stairs cannot be found.
+       */
+      if (isupper (oldch) && !onrc (EVERCLR, row, col))
+        setrc (SLEEPER, row, col);
+
       unsetrc (MONSTER | WALL, row, col);
       break;
 
