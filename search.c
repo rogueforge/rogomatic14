@@ -216,6 +216,18 @@ int movetype, (*evalinit)(), (*evaluate)();
     { dwait (D_SEARCH, "Validatemap: direction in map invalid.");
       return (0);
     }
+
+    /*
+     * A diagonal step wants both squares beside it free, as it did
+     * when the path was found.  One of them may have turned out to be
+     * wall since: Rogue then refuses the step, nothing changes, and
+     * the same path would be taken up again for ever.
+     */
+    if (deltr[dir] && deltc[dir] &&
+        !(onrc (CANGO, r, c+deltc[dir]) && onrc (CANGO, r+deltr[dir], c)))
+    { dwait (D_SEARCH, "Validatemap: map invalidated.");
+      return (0);
+    }
     r += deltr[dir];  c += deltc[dir];
   }
   return (1);
