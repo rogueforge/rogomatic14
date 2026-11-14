@@ -65,6 +65,16 @@ newlevel ()
       updatepos (screen[i][j], i, j);
     }
 
+  /*
+   * The monsters in sight as we arrive were drawn before the map was
+   * cleared, and updatepos does not look twice at what is on the screen
+   * already: mark the squares of the sleepers among them again.
+   */
+
+  for (i = 0; i < mlistlen; i++)
+    if (mlist[i].q == ASLEEP)
+      setrc (SLEEPER, mlist[i].mrow, mlist[i].mcol);
+
   atrow0 = atrow;
   atcol0 = atcol;
   set (ROOM);
