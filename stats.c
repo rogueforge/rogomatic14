@@ -127,7 +127,7 @@ register statistic *s;
 
 double stdev (s)
 register statistic *s;
-{ register n = s->count;
+{ double n = s->count;		/* n * (n-1) does not fit an int past 46341 */
 
   if (n < 2)	return (0.0);
   else		return (sqrt ((n * s->sumsq - s->sum * s->sum) / (n * (n-1))));
