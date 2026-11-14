@@ -158,8 +158,14 @@ markchokepts ()
  * Runaway: Panic!
  */
 
+# define RUNLIMIT 20	/* Steps of a flight that may gain us nothing */
+# define RUNPAUSE 20	/* Turns to stand and fight after that */
+
 int runaway ()
-{
+{ static int lastcall = -100, gaveup = -100, nogain = 0;
+  static int besthp = 0, beststairs = 999, bestgap = 0;
+  register int m, gap = 99, stairs = 999;
+
   if (on (SCAREM)) 
   { dwait (D_BATTLE, "Not running, on scare monster scroll!");
     return (0);
@@ -169,6 +175,43 @@ int runaway ()
 
   if (on (STAIRS) && !floating)		/* Go up or down */
     return (goupstairs (RUNNING) || godownstairs (RUNNING));
+
+  /*
+   * A flight has a goal: the stairs, or to get clear of the monsters
+   * and win back hit points to fight on with.  If RUNLIMIT steps bring
+   * us no nearer the stairs, no further from the monsters and no hit
+   * points, whatever is after us keeps up and hits us as it likes.
+   * Then stand and fight for RUNPAUSE turns.
+   */
+
+  if (turns - gaveup < RUNPAUSE)
+  { dwait (D_BATTLE, "Not running, it gets us nowhere");
+    return (0);
+  }
+
+  for (m = 0; m < mlistlen; m++)
+    if (mlist[m].q != ASLEEP)
+      gap = min (gap, max (abs (mlist[m].mrow - atrow),
+                           abs (mlist[m].mcol - atcol)));
+
+  if (stairrow != NONE)
+    stairs = max (abs (stairrow - atrow), abs (staircol - atcol));
+
+  if (turns - lastcall > RUNPAUSE)		/* A new flight */
+  { besthp = Hp; beststairs = stairs; bestgap = gap; nogain = 0; }
+  else if (Hp > besthp || stairs < beststairs || gap > bestgap)
+  { besthp = max (besthp, Hp);
+    beststairs = min (beststairs, stairs);
+    bestgap = max (bestgap, gap);
+    nogain = 0;
+  }
+  else if (++nogain > RUNLIMIT)
+  { gaveup = turns;
+    dwait (D_BATTLE, "Not running, it gets us nowhere");
+    return (0);
+  }
+
+  lastcall = turns;
 
   if (canrun ())		/* If canrun finds a move, use it */
     return (followmap (RUNAWAY));
