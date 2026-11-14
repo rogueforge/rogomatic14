@@ -1238,6 +1238,16 @@ pickupafter ()
   if (agoalr < 0 || agoalc < 0)
     return (0);
 
+  /*
+   * A monster can die on a trap, but that is no place to go and look
+   * for what it dropped: a teleport trap sends us off each time we
+   * get there, and we would come back for ever.
+   */
+  if (onrc (TRAP, agoalr, agoalc))
+  { agoalr = agoalc = NONE;
+    return (0);
+  }
+
   /* If on goal */  
   if (atrow == agoalr && atcol == agoalc)
   { agoalr = agoalc = NONE;
