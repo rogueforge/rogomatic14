@@ -702,7 +702,7 @@ int adj;		/* How many attackers are there? */
    */
   
   /* Have a ring and a free hand, one turn */
-  if (die_in (4) && (live_for (1) || turns > 0) &&
+  if (Hp < Hpmax && die_in (4) && (live_for (1) || turns > 0) &&
       (leftring == NONE || rightring == NONE) &&
       !(turns == 0 && (streq (monster, "rattlesnake") ||
                        streq (monster, "giant ant"))) &&
@@ -712,7 +712,7 @@ int adj;		/* How many attackers are there? */
     return (1);
 
   /* Have a ring and both hands are full, takes two turns */
-  if (die_in (4) && (live_for (2) || turns > 1) &&
+  if (Hp < Hpmax && die_in (4) && (live_for (2) || turns > 1) &&
       leftring != NONE && rightring != NONE &&
       wearing ("regeneration") == NONE &&
       findring ("regeneration"))
