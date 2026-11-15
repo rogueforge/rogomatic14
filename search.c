@@ -38,6 +38,32 @@ int movetype, (*evalinit)(), (*evaluate)(), reevaluate;
   return (0);
 }
 
+/*
+ * sleepingeye: a floating eye does nothing until it is struck, and to
+ * walk into it is to strike it.  After that its gaze can hold us where
+ * we stand, and in Rogue 3.6, where no one starves, for good.
+ * The evaluation functions give a monster's square a cost, and none at
+ * all if the square is known to be safe, so paths ran through eyes.
+ * In Rogue 3.6 the square of an eye that sleeps is no part of a
+ * path, unless we have twice failed to find another way on this level.
+ * In Rogue 5.2 few eyes are woken that way, and the rule made no
+ * difference to be seen.
+ */
+
+static int sleepingeye (r, c)
+int r, c;
+{ register int m;
+
+  if (version >= RV52A || !onrc (MONSTER, r, c) || attempt > 1) return (0);
+
+  for (m = 0; m < mlistlen; m++)
+    if (mlist[m].mrow == r && mlist[m].mcol == c)
+      return (mlist[m].q == ASLEEP &&
+              streq (monname (mlist[m].chr), "floating eye"));
+
+  return (0);
+}
+
 /* 
  * findmove: search for a move of type movetype.  The move map is left in
  *           the correct state for validatemap or followmap to work.	MLM
@@ -203,6 +229,7 @@ int movetype, (*evalinit)(), (*evaluate)();
     { dwait (D_SEARCH, "Validatemap: evaluate failed.");
       return (0);
     }
+    if (sleepingeye (r, c)) avd = INFINITY;
     if (!onrc (CANGO, r, c) ||
         avd!=moveavd[r][c] || val!=moveval[r][c] || cont!=movecont[r][c])
     { dwait (D_SEARCH, "Validatemap: map invalidated.");
@@ -368,7 +395,8 @@ char dir[24][80];
     { /* unevaluated: evaluate it */
       val = avd = cont = 0;
       if ((*evaluate)(r,c,depth,&val,&avd,&cont)) /* Evaluate it. */
-      { movedepth[r][c] = depth;
+      { if (sleepingeye (r, c)) avd = INFINITY;
+        movedepth[r][c] = depth;
         moveavd[r][c] = avd;
         moveval[r][c] = val;
 	movecont[r][c] = cont;

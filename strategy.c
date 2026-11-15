@@ -246,6 +246,10 @@ int   fightmonster ()
             
         if (mlist[i].q == ASLEEP)
         { howmean = 0;
+
+          /* Never wake an eye for want of anything else to hit */
+          if (version < RV52A && streq (monster, "floating eye"))
+            howmean = NONE;
         }
 
         /*
