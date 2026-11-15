@@ -808,6 +808,7 @@ char *monster;
 
   timeshit++;			/* Bump global count */
   if (m>0) wakemonster(-m);	/* Wake him up */
+  else if (cosmic) wakeadjacent ();	/* Hallucinating: one of them */
   terpbot ();			/* Hit points changed, read bottom */
 
   /* Add data about the event to long term memory */
@@ -834,6 +835,7 @@ char *monster;
 
   timesmissed++;		/* Bump global count */
   if (m>0) wakemonster(-m);	/* Wake him up */
+  else if (cosmic) wakeadjacent ();	/* Hallucinating: one of them */
 
   /* Add data to long term memory */
   if (mh != NONE)

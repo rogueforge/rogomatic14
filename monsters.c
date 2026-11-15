@@ -71,6 +71,36 @@ int   r, c;
 }
 
 /*
+ * monsterq: How awake is the monster we have at r,c?  NONE if none.
+ */
+
+monsterq (r, c)
+int   r, c;
+{ int   i;
+
+  for (i = 0; i < mlistlen; ++i)
+    if (mlist[i].mcol == c && mlist[i].mrow == r)
+      return (mlist[i].q);
+
+  return (NONE);
+}
+
+/*
+ * wakeadjacent: Something we cannot see for what it is attacked us:
+ * any monster next to us may have done it.
+ */
+
+wakeadjacent ()
+{ register int m;
+
+  for (m = 0; m < mlistlen; ++m)
+    if (ADJACENT (m) && mlist[m].q != AWAKE)
+    { mlist[m].q = AWAKE;
+      setrc (EVERCLR, mlist[m].mrow, mlist[m].mcol);
+    }
+}
+
+/*
  * dumpmonsters: (debugging) dump the list of monsters on this level.
  */
 

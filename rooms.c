@@ -643,7 +643,13 @@ register int row, col;
         }
         if (!revvideo && ch != oldch) /* R5.2 MLM */
         { blinded = 0;
-          if (seenbefore)
+          /*
+           * Hallucinating, we see every monster as another one each
+           * turn.  One that stays where it is has not woken for that.
+           */
+          if (cosmic && isupper (oldch) && monsterq (row, col) != NONE)
+            addmonster (ch, row, col, monsterq (row, col));
+          else if (seenbefore)
             addmonster (ch, row, col, AWAKE);
           else if (!onrc (HALL | DOOR, row, col) && !aggravated &&
                    (streq (monster, "floating eye") ||
