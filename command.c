@@ -51,12 +51,35 @@ command (int tmode, char *f, ...)
 { int times;
   char cmd[128], functionchar (); 
   static char lastcom[32] = "";
+  static char hastecom[32] = "";
+  static int hastecount = 0;
   va_list ap;
 
   /* Build the command */
   va_start (ap, f);
   vsprintf (cmd, f, ap);
   va_end (ap);
+
+  /*
+   * Hasted, we have two actions a turn, and a Rogue before 5.2 ends
+   * a turn whose second action took no time without doing anything:
+   * no monster moves, no potion wears off, we get no hungrier.  The
+   * ';' we send after every command is such an action.  A rest and
+   * its ';' are then a turn in which nothing happens, and resting
+   * until something changes never ends.  Rest twice.
+   */
+  if (hasted && version < RV52A && (streq (cmd, "s") || streq (cmd, "1s")))
+    strcpy (cmd, "2s");
+
+  /*
+   * So is any other single action and its ';'.  If we send the same
+   * one again and again, waiting for a monster to make its move, it
+   * never will: every tenth time rest a turn first.
+   */
+  if (hasted && version < RV52A && streq (hastecom, cmd))
+  { if (++hastecount % 10 == 0) send ("2s"); }
+  else
+  { strncpy (hastecom, cmd, 31); hastecom[31] = '\0'; hastecount = 1; }
 
   /* Echo the command if in transparent mode */
   if (transparent)		showcommand (cmd);

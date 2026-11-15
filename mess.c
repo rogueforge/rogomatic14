@@ -376,7 +376,7 @@ register char *mess, *mend;
       else if (MATCH("you feel yourself slowing down")) 
       { hasted = 0; doublehasted = 0; }
       else if (MATCH("you faint from exhaustion"))
-      { if (version < RV52A) doublehasted = 1; else hasted = 0; }
+      { if (cheat && version == RV36B) doublehasted = 1; else hasted = 0; }
       else if (MATCH("you feel less confused now")) confused = 0;
       else if (MATCH("you feel less trip*")) confused = 0;
       else if (MATCH("your * vanishes as it hits the ground"))

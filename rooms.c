@@ -334,7 +334,9 @@ currentrectangle ()
     }
     for (r = curt; r <= curb; r++)
       for (c = curl; c <= curr; c++)
-      { setrc (ROOM + CANGO, r, c);
+      { /* A wall we have seen is no part of the floor, see below */
+        if (onrc (WALL, r, c)) continue;
+        setrc (ROOM + CANGO, r, c);
         unsetrc	 (HALL, r, c);
       }
 

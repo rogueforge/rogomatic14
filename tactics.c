@@ -111,8 +111,12 @@ handleweapon ()
 quaffpotion ()
 { int obj = NONE, obj2 = NONE;
 
-  /* Take advantage of double haste bug -- assures permanent haste */
-  if (!doublehasted && version < RV52A &&
+  /*
+   * Take advantage of double haste bug -- assures permanent haste.
+   * That is a bug of the Rogue 3.6 we cheat against, and of no other:
+   * in a Rogue 3.6 without it, a second potion ends the haste.
+   */
+  if (cheat && !doublehasted && version == RV36B &&
       ((hasted && (obj = havenamed (potion, "haste self")) != NONE) ||
        ((obj = havemult (potion, "haste self", 2)) != NONE)) &&
       quaff (obj))
