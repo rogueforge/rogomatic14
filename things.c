@@ -498,7 +498,8 @@ int haveuseless ()
 { register int i;
   for (i=0; i<invcount; ++i)
     if (inven[i].count &&
-        inven[i].type == wand && inven[i].charges == 0 ||
+        inven[i].type == wand &&
+        (inven[i].charges == 0 || streq (inven[i].str, "nothing")) ||
         itemis (i, WORTHLESS) && streq (inven[i].str, "arrow"))
       return (i);
 

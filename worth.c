@@ -132,6 +132,7 @@ int i;
   /* Worn out or bad wands are useless */
   if ((inven[i].type == wand) &&
       (inven[i].charges == 0 ||
+       stlmatch (inven[i].str, "nothing") ||
        stlmatch (inven[i].str, "teleport to") ||
        stlmatch (inven[i].str, "haste monster")))
     return (1);

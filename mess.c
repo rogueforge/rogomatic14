@@ -330,6 +330,8 @@ register char *mess, *mend;
       else if (MATCH("wait*that's a *")) ;
       else if (MATCH("what a*feeling*")) { infer(potion, "confusion"); confused=1; }
       else if (MATCH("what a*piece of paper")) infer (rscroll, "blank paper");
+      /* All that Rogue 3.6 has to say of a wand that does nothing */
+      else if (MATCH("what a bizarre schtick*")) infer (wand, "nothing");
       else if (MATCH("welcome to level *")) ;
       else if (MATCH("was wearing*")) ;
       else if (MATCH("what bulging muscles*")) ;
