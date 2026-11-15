@@ -25,6 +25,7 @@ static mhit=0, mmiss=0, mtarget= NONE;
 
 /* Other local data */
 identifying = 0;		/* Next message is from identify scroll */
+static int fainted = 0;		/* A potion of haste has ended our haste */
 static int justreadid = 0;	/* True if just read identify scroll */
 static int gushed = 0;		/* True ==> water on the head msg recently */
 static int echoit;		/* True ==> echo this message to the user */
@@ -374,11 +375,18 @@ register char *mess, *mend;
       else if (MATCH("you're floating off the ground!")) floating=1;
       else if (MATCH("you float gently to the ground")) floating=0;
       else if (MATCH("you feel yourself moving much faster"))
-      { infer (potion, "haste self"); hasted = 1; }
+      { infer (potion, "haste self");
+        if (fainted) fainted = 0; else hasted = 1; }
       else if (MATCH("you feel yourself slowing down")) 
       { hasted = 0; doublehasted = 0; }
+      /*
+       * A second potion of haste ends the haste.  Rogue 3.6 goes on to
+       * say "you feel yourself moving much faster" all the same.
+       */
       else if (MATCH("you faint from exhaustion"))
-      { if (cheat && version == RV36B) doublehasted = 1; else hasted = 0; }
+      { if (cheat && version == RV36B) doublehasted = 1;
+        else { hasted = 0; fainted = (version == RV36B); }
+      }
       else if (MATCH("you feel less confused now")) confused = 0;
       else if (MATCH("you feel less trip*")) confused = 0;
       else if (MATCH("your * vanishes as it hits the ground"))
