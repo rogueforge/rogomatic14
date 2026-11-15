@@ -134,7 +134,8 @@ int i;
       (inven[i].charges == 0 ||
        stlmatch (inven[i].str, "nothing") ||
        stlmatch (inven[i].str, "teleport to") ||
-       stlmatch (inven[i].str, "haste monster")))
+       stlmatch (inven[i].str, "haste monster") ||
+       stlmatch (inven[i].str, "invisibility")))	/* Rogue 5.3 */
     return (1);
 
   /* Many potions are useless */
