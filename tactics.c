@@ -262,7 +262,7 @@ readscroll ()
   if ((obj = havenamed (rscroll, "genocide")) != NONE)
     return (reads (obj));
 
-  if (currentweapon != NONE && 
+  if (currentweapon != NONE && inven[currentweapon].type != wand &&
       (goodweapon || usingarrow || MaxLevel > 12) &&
       (obj = havenamed (rscroll, "enchant weapon")) != NONE)
     return (reads (obj));

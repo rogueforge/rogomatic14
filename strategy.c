@@ -868,7 +868,8 @@ int adj;		/* How many attackers are there? */
        (turns == 0 && streq (monster, "ice monster"))) &&
       mdir != NONE &&
       (((obj = havewand ("magic missile")) != NONE && turns > 0) ||
-       ((obj = havewand ("striking")) != NONE && turns == 0)))
+       ((obj = havewand ("striking")) != NONE && turns == 0 &&
+        obj != currentweapon)))	/* A blow with it does as much */
     return (point (obj, mdir));
 
   /* 

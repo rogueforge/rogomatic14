@@ -845,7 +845,8 @@ didhit ()
   hits++; hitstokill++;
   addprob (&monhist[monindex[m]].wehit, SUCCESS);
 
-  if (wielding (wand))
+  /* From Rogue 5.2 on a blow with a staff of striking drains it */
+  if (wielding (wand) && version >= RV52A)
   { inven[currentweapon].charges--; newweapon++; }
 }
 

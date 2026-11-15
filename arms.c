@@ -146,6 +146,15 @@ int i;
   /* Swords and maces are always valid weapons */   
   if (inven[i].type == hitter)
     ;
+  /*
+   * In Rogue 3.6 a blow with a staff of striking that has a charge left
+   * costs no charge, as a zap does.  It is +3 to hit and does 1d8+3:
+   * better than a mace or a long sword, and not as good as a two handed
+   * sword.
+   */
+  else if (version == RV36B && inven[i].type == wand &&
+           streq (inven[i].str, "striking") && inven[i].charges != 0)
+    return (100);
   /* Under special circumstances, arrows are valid weapons (Hee hee) */
   else if (cheat && inven[i].type == missile &&
            stlmatch (inven[i].str, "arrow"))
