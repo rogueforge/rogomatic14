@@ -521,8 +521,12 @@ char *name;
      * see it and answer it too, and end with the ';' that marks the
      * end of Rogue's reply.  Then any --More-- that follows, such as
      * a monster attacking, is answered once and we stay in step.
+     *
+     * Rogue 3.6 asks in the same way.  Left to getrogue, that
+     * --More-- is answered a second time with a space, an escape and
+     * a ';': a turn spent resting.
      */
-    if (version >= RV52A && !replaying)
+    if (!replaying)
     { waitfor ("--More--");
       sendnow (" %c;", nextid);		/* Identify it */
     }
