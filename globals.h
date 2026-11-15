@@ -26,7 +26,7 @@ extern char ourkiller[];	/* What was listed on the tombstone */
 extern char *parmstr;		/* Pointer to argument space */
 extern char queue[];		/* stuff to be sent to Rogue */
 extern char roguename[241];		/* Name we are playing under */
-extern char screen[24][80];	/* characters drawn by Rogue */
+extern struct screenguard screenguard; /* characters drawn by Rogue */
 extern char sumline[];		/* Summation line */
 extern char *termination;	/* Latin verb for how we died */
 extern char versionstr[];	/* Version of Rogue we are playing */
@@ -125,7 +125,7 @@ extern int rightring;		/* Index of our right ring */
 extern int rogpid;		/* Process id of Rogue process */
 extern int room[];		/* Flags for each room */
 extern int row,col;		/* where is the cursor? */
-extern int scrmap[24][80];	/* attribute flags for squares */
+extern struct mapguard scrmapguard; /* attribute flags for squares */
 extern int slowed;		/* True if we recently slowed a monster */
 extern int stairrow,staircol;	/* Where is the staircase */
 extern int teleported;		/* times teleported on this level */

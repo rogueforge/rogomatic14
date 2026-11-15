@@ -295,8 +295,9 @@ bumpsearchcount ()
 { register int dr, dc;
   for (dr = -1; dr <= 1; dr++)
     for (dc = -1; dc <= 1; dc++)
-      /* Avoid char overflow */
-      if (timessearched[atrow+dr][atcol+dc] < 127)
+      /* Avoid char overflow, and leaving the map at column 0 (Rogue 5.3) */
+      if (atcol+dc >= 0 && atcol+dc < 80 &&
+          timessearched[atrow+dr][atcol+dc] < 127)
       timessearched[atrow+dr][atcol+dc]++;
 }
 

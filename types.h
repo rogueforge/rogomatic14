@@ -243,6 +243,17 @@ extern char	*_unctrl[];
 /* Utility Macros */
 
 /* onrc - tell if row and col have the proper attributes */
+/*
+ * The map of flags and our copy of the screen, with a row's worth of
+ * nothing on either side.  A maze of Rogue 5.3 reaches column 0, and of
+ * the squares around one in the top row some lie before the start of
+ * the array: they read as nothing, not as memory that is not ours.
+ */
+struct mapguard { int before[81]; int map[24][80]; int after[81]; };
+struct screenguard { char before[81]; char map[24][80]; char after[81]; };
+# define scrmap (scrmapguard.map)
+# define screen (screenguard.map)
+
 # define onrc(type,r,c) ((type)&scrmap[r][c])
 
 /* on - tell if current position has correct attributes */

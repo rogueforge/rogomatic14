@@ -441,9 +441,10 @@ char dir[24][80];
     { for (k=0; k<8; k++)
       { register int S;
 
-	/* examine adjacent squares. */
+	/* examine adjacent squares (a maze of Rogue 5.3 reaches column 0) */
 	nr = r + sdeltr[k];
 	nc = c + sdeltc[k];
+	if (nr < 1 || nr > 22 || nc < 0 || nc > 79) continue;
 	S = scrmap[nr][nc];
 
 	/* IF we have not considered stepping on the square yet */

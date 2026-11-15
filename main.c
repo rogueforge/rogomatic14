@@ -126,7 +126,7 @@ char  genocided[100];		/* List of monsters genocided */
 char  lastcmd[64];		/* Copy of last command sent to Rogue */
 char  lastname[64];		/* Name of last potion/scroll/wand */
 char  nextid = '\0';            /* Next object to identify */
-char  screen[24][80];		/* Map of current Rogue screen */
+struct screenguard screenguard;	/* Map of current Rogue screen */
 char  sumline[128];		/* Termination message for Rogomatic */
 char  ourkiller[64];		/* How we died */
 char  versionstr[32];		/* Version of Rogue being used */
@@ -220,7 +220,7 @@ int   rightring = NONE;		/* Index of our right ring */
 int   rogpid = 0;		/* Pid of rogue process */
 int   room[9];			/* Flags for each room */
 int   row, col;			/* Current cursor position */
-int   scrmap[24][80];		/* Flags bits for level map */
+struct mapguard scrmapguard;	/* Flags bits for level map */
 int   singlestep = 0;		/* True ==> go one turn */
 int   slowed = 0;		/* True ==> recently zapped w/slow monster */
 int   stairrow, staircol;	/* Position of stairs on this level */
