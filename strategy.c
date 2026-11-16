@@ -256,7 +256,7 @@ int   fightmonster ()
          * An eye that is awake transfixes us each time it attacks,
          * and can keep us that way until we starve.  Kill it first.
          */
-        else if (version >= RV52A && streq (monster, "floating eye"))
+        else if (streq (monster, "floating eye"))
         { howmean = EYEFIRST;
         }
 	/* If he is adjacent and the worst monster yet, save him */
@@ -1195,6 +1195,14 @@ archery ()
   for (m=0; m < mlistlen; m++)		/* Find a sleeping monster */
   { monster = monname (mlist[m].chr);
     mtk = monatt[mlist[m].chr-'A'].mtokill - gplushit;
+
+    /*
+     * In Rogue 3.6 a sleeping eye never wakes by itself, and one we
+     * wound and wake can hold us for ever, as no one starves there:
+     * of 100 games that never ended, 39 began with arrows at an eye.
+     */
+    if (version < RV52A && streq (monster, "floating eye"))
+      continue;
 
     /* 
      * If he is not awake and either
