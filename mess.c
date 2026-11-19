@@ -433,7 +433,7 @@ register char *mess, *mend;
       { if (version == RV52A) { infer (potion, "magic detection"); } }
       else if (MATCH("you have a * feeling for a moment"))
       { if (version == RV52A) { infer (potion, "monster detection"); } }
-      else if (MATCH("you are transfixed")) ;
+      else if (MATCH("you are transfixed")) washit ("floating eye");
       else if (MATCH("you are frozen")) washit ("ice monster");
       else if (MATCH("you faint")) {echoit=0; if (version<RV36B) eat();}
       else if (MATCH("you freak out")) echoit = 0;

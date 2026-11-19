@@ -265,3 +265,19 @@ register char *monster;
 { 
   return (streq (monster, "venus flytrap") || streq (monster, "violet fungi"));
 }
+
+/*
+ * isfreezer: Return true if each hit of the monster holds us where we
+ * stand: the floating eye up to Rogue 5.2, the ice monster in Rogue 5.3
+ * (5.3 made the eye an emu).  Each hit adds two or three turns, and from
+ * Rogue 5.2 on a hero who is held is no longer running, so it hits him
+ * with four more to hit: from armor class 6 on, two holds in three last
+ * until we starve or, in 5.3, die of hypothermia.
+ */
+
+isfreezer (monster)
+register char *monster;
+{
+  if (version < RV53A) return (streq (monster, "floating eye"));
+  return (streq (monster, "ice monster"));
+}

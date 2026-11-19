@@ -255,8 +255,9 @@ int   fightmonster ()
         /*
          * An eye that is awake transfixes us each time it attacks,
          * and can keep us that way until we starve.  Kill it first.
+         * So with the ice monster of Rogue 5.3 (isfreezer).
          */
-        else if (streq (monster, "floating eye"))
+        else if (isfreezer (monster))
         { howmean = EYEFIRST;
         }
 	/* If he is adjacent and the worst monster yet, save him */
@@ -542,9 +543,24 @@ int adj;		/* How many attackers are there? */
   if (mdir != NONE && !checkcango (mdir, mdist))
     mdir = NONE;
 
-  /* An eye next to us that is awake: nothing is better than killing it */
+  /*
+   * An eye next to us that is awake (or an ice monster, isfreezer):
+   * nothing is better than killing it, but a wand that does it more
+   * surely than a blow, or takes its touch away.  Early on a blow fails
+   * about half the time, and a hold that follows is mostly for good.
+   */
   if (mbad == EYEFIRST && mdir != NONE)
+  { if (!cancelled && (obj = havewand ("cancellation")) != NONE &&
+        (cancelled = 10))
+      return (point (obj, mdir));
+
+    if ((obj = havewand ("fire")) != NONE ||
+        (obj = havewand ("cold")) != NONE ||
+        (obj = havewand ("lightning")) != NONE)
+      return (point (obj, mdir));
+
     return (0);
+  }
 
   /* Number of turns is one less than distance (modified if we are hasted) */
   turns = hasted ? (mdist-1)*2 : (mdist-1);
