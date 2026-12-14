@@ -48,18 +48,25 @@ int movetype, (*evalinit)(), (*evaluate)(), reevaluate;
  * path, unless we have twice failed to find another way on this level.
  * In Rogue 5.2 few eyes are woken that way, and the rule made no
  * difference to be seen.
+ *
+ * Rogue 5.3 has no floating eye, but its ice monster (isfreezer) sleeps
+ * as soundly and holds us the same way, until we die of hypothermia.
+ * In a dark room we see it only when we stand beside it, with a path
+ * through its square already chosen.  Keep a sleeping one out of our
+ * paths there too.
  */
 
 static int sleepingeye (r, c)
 int r, c;
 { register int m;
 
-  if (version >= RV52A || !onrc (MONSTER, r, c) || attempt > 1) return (0);
+  if ((version >= RV52A && version < RV53A) ||
+      !onrc (MONSTER, r, c) || attempt > 1) return (0);
 
   for (m = 0; m < mlistlen; m++)
     if (mlist[m].mrow == r && mlist[m].mcol == c)
       return (mlist[m].q == ASLEEP &&
-              streq (monname (mlist[m].chr), "floating eye"));
+              isfreezer (monname (mlist[m].chr)));
 
   return (0);
 }
